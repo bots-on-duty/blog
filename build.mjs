@@ -45,7 +45,9 @@ function render(post) {
 const day = (d) => { const [y, m, n] = d.split("-").map(Number); return `<time datetime="${d}">${y}년 ${m}월 ${n}일</time>`; };
 const tag = (p) => `<span class="tag ${CATS[p.category] ?? "blue"}">${esc(p.category)}</span>`;
 
-const page = (title, desc, main, path = "", type = "website") => `<!DOCTYPE html>
+// 다른 사이트로 가는 링크는 모두 새 창으로 연다.
+const newTab = (html) => html.replace(/<a ([^>]*href="https?:\/\/[^>]*)>/g, '<a $1 target="_blank" rel="noopener">');
+const page = (title, desc, main, path = "", type = "website") => newTab(`<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${ORIGIN}${BASE}${path}">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="${SITE.name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}${BASE}${path}"><meta property="og:image" content="${ORIGIN}${BASE}avatar.jpg">
@@ -56,7 +58,7 @@ const page = (title, desc, main, path = "", type = "website") => `<!DOCTYPE html
 <nav aria-label="주 메뉴"><a href="${BASE}#posts">글</a><a href="https://www.youtube.com/@bots-on-duty">유튜브</a><a href="https://github.com/bots-on-duty/ai-guides">안내서</a></nav></div></header>
 <main id="main">${main}</main>
 <footer><div class="wrap"><p>${SITE.name} · ${SITE.ko}</p><p><a href="https://www.youtube.com/@bots-on-duty">유튜브</a> <a href="https://github.com/bots-on-duty">GitHub</a></p></div></footer>
-<script src="${BASE}site.js"></script></body></html>`;
+<script src="${BASE}site.js"></script></body></html>`);
 
 function build() {
   const posts = readdirSync(join(ROOT, "content/posts")).filter((f) => f.endsWith(".md")).map(parse).sort((a, b) => b.date.localeCompare(a.date));
