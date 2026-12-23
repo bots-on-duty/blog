@@ -85,7 +85,7 @@ build();
 if (process.argv.includes("--serve")) {
   const types = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".jpg": "image/jpeg", ".xml": "application/xml; charset=utf-8" };
   createServer((q, r) => {
-    const path = decodeURIComponent(new URL(q.url, "http://x").pathname);
+    let path; try { path = decodeURIComponent(new URL(q.url, "http://x").pathname); } catch { return r.writeHead(400).end(); }
     if (path === "/" || path === "/blog") return r.writeHead(302, { location: BASE }).end();
     let f = normalize(join(OUT, path.startsWith(BASE) ? path.slice(BASE.length) : "404")); if (path.endsWith("/")) f = join(f, "index.html");
     if (!f.startsWith(OUT + sep) || !existsSync(f) || !extname(f)) return r.writeHead(404, { "content-type": types[".html"] }).end("페이지가 없습니다.");

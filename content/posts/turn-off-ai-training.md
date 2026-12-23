@@ -6,7 +6,7 @@ description: "무료 개인 계정은 처음부터 학습이 켜져 있습니다
 ---
 {{< youtube GpBAV2SgQ8Q >}}
 
-챗GPT, 제미나이, 클로드의 무료 개인 계정은 기본값이 학습 켜짐입니다(2026년 12월 기준). 아래 경로에서 끌 수 있습니다.
+2026년 12월 기준, 챗GPT·제미나이·클로드의 무료 개인 계정은 대화 내용을 학습에 쓰는 설정이 기본으로 켜져 있습니다. 아래 경로에서 끌 수 있습니다.
 
 ## 세 곳에서 끄는 경로
 
@@ -31,6 +31,6 @@ description: "무료 개인 계정은 처음부터 학습이 켜져 있습니다
 내용은 2026년 12월 18일, 화면은 12월 21일에 확인했습니다.
 
 - [개인정보보호위원회, 생성형 AI 서비스 이용자를 위한 개인정보 보호 가이드(2026. 5. 19.)](https://www.korea.kr/briefing/pressReleaseView.do?newsId=156762356)
-- [OpenAI 도움말](https://help.openai.com/en/articles/7730893)
+- [OpenAI 도움말](https://help.openai.com/en/articles/7730893), [OpenAI 임시 채팅 도움말](https://help.openai.com/en/articles/8914046)
 - [Google Gemini 도움말](https://support.google.com/gemini/answer/13594961?hl=ko)
 - [Anthropic 개인정보 센터](https://privacy.claude.com)
