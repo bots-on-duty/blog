@@ -42,10 +42,12 @@ button { font:inherit; cursor:pointer; }
 code { font-family:ui-monospace, Menlo, monospace; font-size:.9em; background:var(--blue-bg); padding:.1em .35em; border-radius:.25rem; }
 .code { position:relative; margin:1.5rem 0; } .code pre { margin:0; padding:3rem 1.25rem 1.25rem; background:var(--navy); color:#e8ecf6; border-radius:.6rem; white-space:pre-wrap; line-height:1.7; } .code code { background:none; padding:0; }
 .copy { position:absolute; top:.6rem; right:.6rem; font-size:.85rem; padding:.2rem .8rem; border:1px solid #47537a; border-radius:.35rem; background:#222b47; color:#fff; }
-.table { overflow-x:auto; margin:1.5rem 0; } table { border-collapse:collapse; width:100%; min-width:26rem; } th,td { text-align:left; vertical-align:top; padding:.65rem .75rem; border-bottom:1px solid var(--line); } th { font-size:.9rem; color:var(--soft); }
+.table { overflow-x:auto; margin:1.5rem 0; } table { border-collapse:collapse; width:100%; } th:first-child, td:first-child { white-space:nowrap; } th,td { text-align:left; vertical-align:top; padding:.65rem .75rem; border-bottom:1px solid var(--line); } th { font-size:.9rem; color:var(--soft); }
 blockquote { margin:1.5rem 0; padding:1rem 1.25rem; background:var(--orange-bg); border-radius:.6rem; } blockquote p { margin:0; }
 .back { margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--line); }
 footer { background:var(--navy); color:#a3adc6; font-size:.95rem; } footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 2rem; padding-block:1rem; } footer a { color:#e8ecf6; margin-right:.9rem; }
 @media (max-width:44rem) { .hero .wrap { grid-template-columns:1fr; gap:0; padding-top:2rem; } .hero img { justify-self:center; max-width:19rem; } }
 .hero img { -webkit-mask-image:radial-gradient(closest-side, #000 82%, transparent 100%); mask-image:radial-gradient(closest-side, #000 82%, transparent 100%); }
 @media (max-width:44rem) { .hero img { margin-top:1.25rem; } }
+th, td { overflow-wrap:normal; }
+@media (max-width:44rem) { th, td { padding-inline:.5rem; } th:first-child, td:first-child { padding-left:0; } th:last-child, td:last-child { padding-right:0; } }
