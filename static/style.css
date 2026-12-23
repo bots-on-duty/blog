@@ -51,3 +51,7 @@ footer { background:var(--navy); color:#a3adc6; font-size:.95rem; } footer .wrap
 @media (max-width:44rem) { .hero img { margin-top:1.25rem; } }
 th, td { overflow-wrap:normal; }
 @media (max-width:44rem) { th, td { padding-inline:.5rem; } th:first-child, td:first-child { padding-left:0; } th:last-child, td:last-child { padding-right:0; } }
+#posts:focus { outline:none; }
+.pager { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.4rem; margin:-2rem 0 4rem; } .pager[hidden] { display:none; }
+.pager a, .pager span { min-width:2.75rem; padding:.45rem .8rem; text-align:center; border:1px solid var(--line); border-radius:.5rem; background:var(--card); color:var(--ink); text-decoration:none; }
+.pager a:hover { border-color:var(--link); color:var(--link); } .pager [aria-current] { background:var(--ink); color:var(--bg); border-color:var(--ink); } .pager [aria-disabled] { opacity:.45; }

@@ -68,8 +68,8 @@ function build() {
 <p>센 AI 하나보다 여러 AI가 서로 확인하는 편이 낫지 않을까. 직접 굴려 보며 확인한 기록을 남깁니다.</p>
 <a class="button" href="https://www.youtube.com/@bots-on-duty">유튜브 채널 보기</a></div>
 <img src="${BASE}avatar.jpg" width="400" height="400" alt="해먹에서 자는 나무늘보와, 그 아래 책상에서 일하는 수달·비버·여우"></div></section>
-<section class="wrap" id="posts"><div class="head"><h2>글</h2><div class="filters" role="group" aria-label="분류">${filters.map((c, n) => `<button type="button" data-cat="${n ? esc(c) : ""}" aria-pressed="${!n}">${esc(c)}</button>`).join("")}</div></div>
-<ul class="posts">${posts.map((p) => `<li data-cat="${esc(p.category)}"><a href="${BASE}${p.slug}/"><div class="meta">${tag(p)}${day(p.date)}${/\{\{< youtube/.test(p.body) ? "<span>영상 있음</span>" : ""}</div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a></li>`).join("")}</ul></section>`;
+<section class="wrap" id="posts" tabindex="-1"><div class="head"><h2>글</h2><div class="filters" role="group" aria-label="분류">${filters.map((c, n) => `<button type="button" data-cat="${n ? esc(c) : ""}" aria-pressed="${!n}">${esc(c)}</button>`).join("")}</div></div>
+<ul class="posts">${posts.map((p) => `<li data-cat="${esc(p.category)}"><a href="${BASE}${p.slug}/"><div class="meta">${tag(p)}${day(p.date)}${/\{\{< youtube/.test(p.body) ? "<span>영상 있음</span>" : ""}</div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></a></li>`).join("")}</ul><nav class="pager" aria-label="글 목록 쪽" hidden></nav></section>`;
   writeFileSync(join(OUT, "index.html"), page(`${SITE.name} · ${SITE.ko}`, "여러 AI를 직접 써 보며 확인한 기록", home));
   for (const p of posts) {
     mkdirSync(join(OUT, p.slug));
