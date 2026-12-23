@@ -55,3 +55,5 @@ th, td { overflow-wrap:normal; }
 .pager { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.4rem; margin:-2rem 0 4rem; } .pager[hidden] { display:none; }
 .pager a, .pager span { min-width:2.75rem; padding:.45rem .8rem; text-align:center; border:1px solid var(--line); border-radius:.5rem; background:var(--card); color:var(--ink); text-decoration:none; }
 .pager a:hover { border-color:var(--link); color:var(--link); } .pager [aria-current] { background:var(--ink); color:var(--bg); border-color:var(--ink); } .pager [aria-disabled] { opacity:.45; }
+p, li, td, .lead { text-wrap:pretty; }
+.nb { white-space:nowrap; }

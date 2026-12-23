@@ -13,7 +13,9 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const inline = (s) => s.split(/(`[^`]+`)/).map((p) => p.startsWith("`") && p.length > 2
   ? `<code>${esc(p.slice(1, -1))}</code>`
   : esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[^)\s]*)\)/g, '<a href="$2">$1</a>')).join("");
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[^)\s]*)\)/g, '<a href="$2">$1</a>')
+      // 날짜는 중간에서 줄이 바뀌지 않게 묶는다(태그 안의 주소는 건드리지 않음)
+      .replace(/<[^>]*>|\d{4}\. \d{1,2}\. \d{1,2}\.\)?|(?:\d{4}년 )?\d{1,2}월(?: \d{1,2}일)?/g, (m) => m.startsWith("<") ? m : `<span class="nb">${m}</span>`)).join("");
 
 function parse(file) {
   const [, head, body] = readFileSync(join(ROOT, "content/posts", file), "utf8").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
